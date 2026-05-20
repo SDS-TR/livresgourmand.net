@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48">
+  <defs>
+    <linearGradient id="book" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5a3c"/>
+      <stop offset="100%" stop-color="#5c3820"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c45c26"/>
+      <stop offset="100%" stop-color="#a04820"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2,4)">
+    <rect x="4" y="2" width="32" height="38" rx="3" fill="url(#book)"/>
+    <rect x="4" y="2" width="7" height="38" rx="2" fill="url(#spine)"/>
+    <path d="M14 12h18M14 18h14M14 24h16M14 30h12" stroke="#f5ebe0" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+    <circle cx="34" cy="10" r="7" fill="#c45c26"/>
+    <path d="M32 10h4M34 8v4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  </g>
+  <text x="48" y="22" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#2c2419">Livres</text>
+  <text x="48" y="40" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#8b5a3c">Gourmands</text>
+  <text x="48" y="46" font-family="sans-serif" font-size="7" fill="#7a7268" letter-spacing="1.2">LIVRES DE CUISINE</text>
+</svg>
