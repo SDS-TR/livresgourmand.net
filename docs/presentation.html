@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>livresgourmands.net — Présentation</title>
+  <style>
+    :root {
+      --brown: #5C4033;
+      --cream: #F7F3EE;
+      --brown-light: #7a5a4a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow: hidden;
+      height: 100vh;
+    }
+    .deck { height: 100vh; position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 3rem 4rem;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+    .slide h1 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+      border-bottom: 4px solid var(--brown);
+      padding-bottom: 0.5rem;
+    }
+    .slide h2 { font-size: 1.5rem; margin: 1.2rem 0 0.6rem; color: var(--brown-light); }
+    .slide p, .slide li { font-size: 1.25rem; line-height: 1.55; margin: 0.4rem 0; }
+    .slide ul { margin-left: 1.5rem; }
+    .slide.title-slide { text-align: center; align-items: center; }
+    .slide.title-slide h1 { border: none; font-size: 3rem; }
+    .subtitle { font-size: 1.4rem; margin-top: 0.5rem; }
+    .meta { margin-top: 2rem; font-size: 1.1rem; opacity: 0.9; }
+    .progress {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      height: 6px;
+      background: var(--brown);
+      transition: width 0.3s ease;
+      z-index: 10;
+    }
+    .nav-hint {
+      position: fixed;
+      bottom: 1rem;
+      right: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+    .counter {
+      position: fixed;
+      bottom: 1rem;
+      left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    table { border-collapse: collapse; margin-top: 1rem; font-size: 1.05rem; }
+    th, td { border: 1px solid var(--brown); padding: 0.45rem 0.75rem; text-align: left; }
+    th { background: var(--brown); color: var(--cream); }
+    code { background: rgba(92,64,51,0.12); padding: 0.15rem 0.4rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <section class="slide title-slide active" data-index="0">
+      <h1>livresgourmands.net</h1>
+      <p class="subtitle">Commerce électronique de livres de cuisine</p>
+      <p class="meta">420-WA6-AG — Programmation Web Avancée<br />
+        Institut Grasset — Hiver 2026<br />
+        Enseignante : Kahina TAMAZOUZT<br />
+        Étudiant 1 &amp; Étudiant 2</p>
+    </section>
+    <section class="slide" data-index="1">
+      <h1>Contexte</h1>
+      <p>Projet académique d’e-commerce spécialisé dans les <strong>livres de cuisine</strong> (débutant, amateur, chef).</p>
+      <ul>
+        <li>Cours 420-WA6-AG, étape 01 : fondations, analyse et implémentation progressive</li>
+        <li>Dépôt GitHub : <code>SDS-TR/livresgourmand.net</code></li>
+        <li>Maquette Figma et prototype Adobe XD dans <code>docs/</code></li>
+      </ul>
+    </section>
+    <section class="slide" data-index="2">
+      <h1>Vision</h1>
+      <p>Offrir une boutique en ligne claire, sécurisée et engageante pour découvrir, acheter et partager des ouvrages culinaires.</p>
+      <ul>
+        <li>Catalogue filtré par niveau et catégories</li>
+        <li>Parcours client fluide : panier, commande, paiement Stripe</li>
+        <li>Communauté : avis post-achat et commentaires modérés</li>
+        <li>Listes de cadeaux partageables par code unique</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="3">
+      <h1>Fonctionnalités</h1>
+      <ul>
+        <li><strong>Catalogue &amp; recherche</strong> — ouvrages en stock uniquement (RG1)</li>
+        <li><strong>Panier &amp; commande</strong> — session 30 min (RG2)</li>
+        <li><strong>Listes de cadeaux</strong> — création, partage, commande par un ami (RG7)</li>
+        <li><strong>Avis</strong> — après achat vérifié (RG3)</li>
+        <li><strong>Commentaires</strong> — soumis à validation éditeur (RG4)</li>
+        <li><strong>Back-office</strong> — rôles éditeur, gestionnaire, administrateur</li>
+        <li><strong>Paiement</strong> — Stripe Checkout ; PayPal prévu (RG8)</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="4">
+      <h1>Acteurs</h1>
+      <h2>Front office</h2>
+      <ul>
+        <li><strong>Internaute</strong> — parcours et recherche</li>
+        <li><strong>Client</strong> — commandes, panier, listes, avis</li>
+        <li><strong>Ami</strong> — accès liste cadeaux via code</li>
+      </ul>
+      <h2>Back office &amp; externe</h2>
+      <ul>
+        <li><strong>Éditeur</strong>, <strong>Gestionnaire</strong>, <strong>Administrateur</strong></li>
+        <li><strong>Prestataire</strong> — Stripe / PayPal (PCI DSS, RG6)</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="5">
+      <h1>Parcours utilisateur</h1>
+      <ol>
+        <li>Consultation du catalogue (recherche, filtres)</li>
+        <li>Ajout au panier → connexion client si requis</li>
+        <li>Checkout → redirection Stripe (aucune carte stockée)</li>
+        <li>Confirmation commande → avis possible (RG3)</li>
+        <li>Option : créer / partager une liste de cadeaux (RG7)</li>
+        <li>Admin : modération commentaires, gestion catalogue et rôles</li>
+      </ol>
+    </section>
+    <section class="slide" data-index="6">
+      <h1>Règles de gestion (RG1–RG8)</h1>
+      <table>
+        <tr><th>ID</th><th>Règle</th></tr>
+        <tr><td>RG1</td><td>Recherche : stock &gt; 0 seulement</td></tr>
+        <tr><td>RG2</td><td>Panier session, expiration 30 min</td></tr>
+        <tr><td>RG3</td><td>Avis si achat confirmé</td></tr>
+        <tr><td>RG4</td><td>Commentaires validés par éditeur</td></tr>
+        <tr><td>RG5</td><td>Admin : rôles et suspension comptes</td></tr>
+        <tr><td>RG6</td><td>Pas de données bancaires locales</td></tr>
+        <tr><td>RG7</td><td>Listes cadeaux : code unique</td></tr>
+        <tr><td>RG8</td><td>Paiement externalisé Stripe / PayPal</td></tr>
+      </table>
+    </section>
+    <section class="slide" data-index="7">
+      <h1>Architecture</h1>
+      <ul>
+        <li><strong>SPA React</strong> (Vite, port 5173) — pages, contextes Auth &amp; Panier</li>
+        <li><strong>API REST Express</strong> (port 3000) — controllers, routes, JWT</li>
+        <li><strong>MySQL</strong> — schéma, seeds, migrations</li>
+        <li>Séparation front / back / base ; déploiement modulaire</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="8">
+      <h1>Stack technique</h1>
+      <table>
+        <tr><th>Couche</th><th>Technologies</th></tr>
+        <tr><td>Frontend</td><td>React 19, Vite, React Router, Bootstrap 5</td></tr>
+        <tr><td>Backend</td><td>Node.js, Express 5, API REST</td></tr>
+        <tr><td>Données</td><td>MySQL (mysql2)</td></tr>
+        <tr><td>Sécurité</td><td>JWT, bcrypt</td></tr>
+        <tr><td>Paiements</td><td>Stripe</td></tr>
+        <tr><td>Outils</td><td>Git, GitHub</td></tr>
+      </table>
+    </section>
+    <section class="slide" data-index="9">
+      <h1>Comptes de démonstration</h1>
+      <p>Mot de passe commun : <code>demo1234</code></p>
+      <table>
+        <tr><th>Rôle</th><th>Courriel</th></tr>
+        <tr><td>Client</td><td>client@livresgourmands.net</td></tr>
+        <tr><td>Administrateur</td><td>admin@livresgourmands.net</td></tr>
+      </table>
+      <p style="margin-top:1rem;">Utiliser pour valider parcours client, modération et gestion des rôles.</p>
+    </section>
+    <section class="slide" data-index="10">
+      <h1>Livrables</h1>
+      <ul>
+        <li>README, diagrammes (cas d’utilisation, classes)</li>
+        <li>Rapport étape 01 PDF, captures Adobe XD</li>
+        <li>Frontend + backend fonctionnels</li>
+        <li>Présentations : HTML interactif, Marp (PDF/PPTX)</li>
+        <li>Base seedée, scripts migrate / seed</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="11">
+      <h1>Prochaines étapes</h1>
+      <ul>
+        <li>Finaliser exports diagrammes et rapport PDF</li>
+        <li>Intégration PayPal (RG8) si requis</li>
+        <li>Tests E2E parcours paiement et listes cadeaux</li>
+        <li>Renforcement accessibilité et performance</li>
+        <li>Préparation démo orale et déploiement</li>
+      </ul>
+    </section>
+    <section class="slide" data-index="12">
+      <h1>Merci</h1>
+      <p class="subtitle">Questions &amp; démonstration</p>
+      <p class="meta">livresgourmands.net<br />
+        GitHub : SDS-TR/livresgourmand.net<br />
+        Kahina TAMAZOUZT — Institut Grasset — Hiver 2026</p>
+    </section>
+  </div>
+  <div class="progress" id="progress"></div>
+  <span class="counter" id="counter">1 / 13</span>
+  <span class="nav-hint">← → ou flèches clavier</span>
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    let current = 0;
+    const total = slides.length;
+    function show(i) {
+      current = Math.max(0, Math.min(i, total - 1));
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+      document.getElementById("progress").style.width = ((current + 1) / total * 100) + "%";
+      document.getElementById("counter").textContent = (current + 1) + " / " + total;
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === "PageDown") {
+        e.preventDefault();
+        show(current + 1);
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+        e.preventDefault();
+        show(current - 1);
+      }
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(total - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>
